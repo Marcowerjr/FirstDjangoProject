@@ -1,0 +1,18 @@
+from django import http
+from django.shortcuts import render
+from django.http import HttpResponse
+
+
+# Create your views here.
+def index(request):
+    return render(request, 'index.html')
+
+
+def counter(request):
+    text = request.GET['text']
+    amount_of_words = len(text.split())
+    if amount_of_words == 1:
+        palabra = 'palabra'
+    else:
+        palabra = 'palabras'
+    return render(request, 'counter.html', {'text': text, 'amount': amount_of_words, 'palabra': palabra})
