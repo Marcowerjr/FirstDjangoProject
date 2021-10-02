@@ -9,7 +9,7 @@ def index(request):
 
 
 def counter(request):
-    text = request.GET['text']
+    text = request.POST['text']
     amount_of_words = len(text.split())
     if amount_of_words == 1:
         palabra = 'palabra'
