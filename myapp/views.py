@@ -26,7 +26,8 @@ def register(request):
                 messages.info(request, 'User already registered')
                 return redirect('register')
             else:
-                user = User.objects.create_user(username=username, email=email, password=password)
+                user = User.objects.create_user(
+                    username=username, email=email, password=password)
                 user.save()
                 return redirect('login')
         else:
@@ -55,11 +56,15 @@ def login(request):
         return render(request, 'login.html')
 
 
-def counter(request):
-    text = request.POST['text']
-    amount_of_words = len(text.split())
-    if amount_of_words == 1:
-        palabra = 'palabra'
-    else:
-        palabra = 'palabras'
-    return render(request, 'counter.html', {'text': text, 'amount': amount_of_words, 'palabra': palabra})
+def logout(request):
+    auth.logout(request)
+    return redirect('/')
+
+
+def counter(request): 
+    posts = [1, 2, 3, 4, 5, 'tim', 'tom', 'john']
+    return render(request, 'counter.html', {'posts': posts})
+
+
+def post(request, pk):
+    return render(request, 'post.html', {'pk': pk})
