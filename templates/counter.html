@@ -9,7 +9,7 @@
 </head>
 <body>
     {% for post in posts %}
-    <h1><a href=''>Post</h1>
+    <h1><a href='{% url 'post' post %}'>Post</h1>
     {% endfor %}
 </body>
 </html>
